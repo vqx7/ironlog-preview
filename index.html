@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-N/mTXwFTBFccXJeXguQVUbWrTDOjfgCNUlJicBwRfWY=' 'sha256-8APxWV1Hm4UowRJ9t7lV+m3BM52RV/ihnxxKB0RPOOI=' 'sha256-wPLzC73GEvbNYrNhXc1Ex1rpB3qzO9VWswCq4wNE6RU=' 'sha256-vms+6oZgAx9Bd19Inc4PcjhN1a8nLqcKhuY8NSnUv/g=' 'sha256-huPMTGr6cVObgHsnurSzS3VFHnVgOZK23rNVnZ1rNYI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://prsveobmdmhfvvyzfsvk.supabase.co wss://prsveobmdmhfvvyzfsvk.supabase.co https://api.pwnedpasswords.com; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-N/mTXwFTBFccXJeXguQVUbWrTDOjfgCNUlJicBwRfWY=' 'sha256-8APxWV1Hm4UowRJ9t7lV+m3BM52RV/ihnxxKB0RPOOI=' 'sha256-wPLzC73GEvbNYrNhXc1Ex1rpB3qzO9VWswCq4wNE6RU=' 'sha256-oaC2E1ukELWhQ+2it9vfWP+a3TyzfkfW3IQEyItwTOc=' 'sha256-huPMTGr6cVObgHsnurSzS3VFHnVgOZK23rNVnZ1rNYI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://prsveobmdmhfvvyzfsvk.supabase.co wss://prsveobmdmhfvvyzfsvk.supabase.co https://api.pwnedpasswords.com; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="app-build" content="2026.12.25-r155">
@@ -8917,9 +8917,10 @@ loadScript(['vendor/chart.umd.js'],ok=>{window.__libs.chart=ok&&!!window.Chart;i
     return xs.flatMap((x2) => {
       if (x2.date < from) return [];
       const w2 = loadOf3(x2), sets = read(x2, w2), reps = sets.map((p3) => p3.r);
-      if (!sets.length || x2.short === "sets" && least(reps) < lo) return [];
+      if (!sets.length) return [];
       const g2 = x2.goal && x2.goal.w > w2 + EPS_SAME ? read(x2, x2.goal.w) : [];
       const over2 = g2.length && g2.every((p3) => under(feltOf(p3, want), lo) && !stoppedEarly(p3, want, lo)) ? x2.goal?.w ?? null : null;
+      if (over2 == null && x2.short === "sets" && least(reps) < lo) return [];
       return [
         { x: x2, w: w2, reps, felt: sets.map((p3) => feltOf(p3, want)), over: over2, early: sets.some((p3) => stoppedEarly(p3, want, lo)) }
       ];
